@@ -95,6 +95,7 @@ check_power_profile = 'powerprofilesctl'
 set_power_profile_to_performance = 'powerprofilesctl set performance'
 set_power_profile_to_balanced = 'powerprofilesctl set balanced'
 set_power_profile_to_power_saver = 'powerprofilesctl set power-saver'
+
 mclite_status = 'systemctl status MissionControlLite'
 restart_mclite = 'systemctl restart --signal=SIGINT MissionControlLite'
 
