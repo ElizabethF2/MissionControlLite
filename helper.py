@@ -108,7 +108,7 @@ def kde_logout(named_args):
                            f'org.kde.Shutdown.{action}'))
     return
   dbus_sessions = try_find_dbus_sessions(named_args)
-  if len(dbus_sessions) < 0:
+  if len(dbus_sessions) < 1:
     raise RuntimeError('No DBUS sessions found - try a regular reboot instead')
   uid, addr = dbus_sessions[0]
   subprocess.check_call(('sudo',

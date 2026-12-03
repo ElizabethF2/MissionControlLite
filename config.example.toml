@@ -110,7 +110,7 @@ args = ['name']
 [devices.GAMELAPTOP-LINUX.commands.setup_container]
 cmd = """
   /srv/mclite/helper run_script_in_container {name} \
-  /srv/mclite/setup_container.sh --user Liz'
+  /srv/mclite/setup_container.sh --user Liz
 """
 args = ['name']
 

@@ -37,7 +37,8 @@ def run_cmd(sender, cmd, stdin):
                           stdout = subprocess.PIPE,
                           stderr = subprocess.STDOUT)
   if stdin:
-    subprocess.stdin.write(stdin)
+    proc.stdin.write(stdin)
+  proc.stdin.close()
   os.set_blocking(proc.stdout.fileno(), False)
   timeout = get_config().get('command_output_flush_timeout',
                              DEFAULT_COMMAND_OUTPUT_FLUSH_TIMEOUT)
@@ -139,7 +140,7 @@ def main():
     return do_test()
   elif len(sys.argv) > 1:
     print(f'WARNING: invalid arg(s): {sys.argv}')
-    print('         launching background daemon')
+    print('          launching background daemon')
   kwargs = {'stdout': subprocess.DEVNULL, 'stderr': subprocess.DEVNULL}
   if detached_process := getattr(subprocess, 'DETACHED_PROCESS', 0):
     kwargs['creationflags'] = detached_process

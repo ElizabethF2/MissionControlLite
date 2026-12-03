@@ -10,22 +10,22 @@
 
 [ -z "$DAEMON_INSTALL_PATH" ] && DAEMON_INSTALL_PATH="/usr/bin/missioncontrollited"
 
-[ -z "$SERVER_INSTALL_PATH" ] && $SERVER_INSTALL_PATH="/srv/mclite/server"
+[ -z "$SERVER_INSTALL_PATH" ] && SERVER_INSTALL_PATH="/srv/mclite/server"
 [ -z "$DO_INSTALL_SERVER" ] && DO_INSTALL_SERVER="yes"
 
-[ -z "$CLIENT_INSTALL_PATH" ] && $CLIENT_INSTALL_PATH="/usr/bin/missioncontrollite-client"
+[ -z "$CLIENT_INSTALL_PATH" ] && CLIENT_INSTALL_PATH="/usr/bin/missioncontrollite-client"
 [ -z "$DO_INSTALL_CLIENT" ] && DO_INSTALL_CLIENT="no"
 
-[ -z "$REPAIR_INSTALL_PATH" ] && $REPAIR_INSTALL_PATH="/srv/mclite/repair"
+[ -z "$REPAIR_INSTALL_PATH" ] && REPAIR_INSTALL_PATH="/srv/mclite/repair"
 [ -z "$DO_INSTALL_REPAIR" ] && DO_INSTALL_REPAIR="yes"
 
-[ -z "$HELPER_INSTALL_PATH" ] && $HELPER_INSTALL_PATH="/srv/mclite/helper"
+[ -z "$HELPER_INSTALL_PATH" ] && HELPER_INSTALL_PATH="/srv/mclite/helper"
 [ -z "$DO_INSTALL_HELPER" ] && DO_INSTALL_HELPER="yes"
 
-[ -z "$LIBRARY_INSTALL_PATH" ] && $LIBRARY_INSTALL_PATH="/srv/mclite/missioncontrollitelib.py"
+[ -z "$LIBRARY_INSTALL_PATH" ] && LIBRARY_INSTALL_PATH="/srv/mclite/missioncontrollitelib.py"
 # _PYSITEPKGDIR="$(python3 -c "print(__import__('site').getsitepackages()[0])")"
 # [ -z "$LIBRARY_INSTALL_PATH" ] && \
-#  $LIBRARY_INSTALL_PATH="$_PYSITEPKGDIR/missioncontrollitelib.py"
+#  LIBRARY_INSTALL_PATH="$_PYSITEPKGDIR/missioncontrollitelib.py"
 [ -z "$DO_INSTALL_LIBRARY" ] && DO_INSTALL_LIBRARY="yes"
 
 [ -z "$SERVICE_NAME" ] && SERVICE_NAME="missioncontrollited"
@@ -50,7 +50,7 @@ should_build="no"
 [ ! -e "$DAEMON_INSTALL_PATH" ] && should_build="yes"
 [ "$REBUILD" = "yes" ] && should_build="yes"
 if [ "$should_build" = "yes" ]; then
-  BUILDCMD="clang -Oz -g0 -flto=full -lcurl lite.c -o /tmp/missioncontrollited;"
+  BUILDCMD="clang -Oz -g0 -flto=full lite.c -lcurl -o /tmp/missioncontrollited;"
   BUILDCMD="$BUILDCMD strip -s --remove-section=.comment /tmp/missioncontrollited"
 
   if [ "$BUILD_IN_CONTAINER" = "yes" ]; then
@@ -69,7 +69,7 @@ if [ "$should_build" = "yes" ]; then
 
     echo "Building the daemon in the container"
     $CONTAINER_ENGINE exec -it $CONTAINER_NAME /bin/sh -c \
-      "echo pacman -Syu --needed --noconfirm clang lld; \
+      "pacman -Syu --needed --noconfirm clang lld; \
        cd /ws;\
        $BUILDCMD"
 

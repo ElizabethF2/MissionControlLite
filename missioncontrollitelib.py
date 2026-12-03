@@ -43,7 +43,7 @@ def get_config_and_config_path(**kwargs):
   if var := kwargs.get('config_env_var_name', DEFAULT_CONFIG_ENV_VAR_NAME):
     if path := os.environ.get(var):
       with open(path, 'rb') as f:
-        return tomllib.load(f)
+        return tomllib.load(f), path
   namespace = kwargs.get('namespace')
   namespaces = (namespace,) if namespace else DEFAULT_NAMESPACES
   config_name = kwargs.get('config_name', DEFAULT_CONFIG_NAME)
@@ -79,7 +79,7 @@ def get_watchdog_file(name = None):
   return os.path.join(tempfile.gettempdir(), fname)
 
 def watchdog_tick(name = None, mode = 0o600):
-  flags = os.O_WRONLY | os.O_CREAT | \
+  flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | \
           getattr(os, 'O_SHORT_LIVED', 0) | getattr(os, 'O_TEMPORARY', 0)
   fh = None
   try:

@@ -16,7 +16,7 @@ def run(cmd, timeout):
   try:
     proc.wait(timeout = timeout)
   except subprocess.TimeoutExpired:
-    pass
+    proc.kill()
   return proc
 
 def main():

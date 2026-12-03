@@ -41,7 +41,7 @@ int main(int argc, char *argv[])
   if (argc < 7)
   {
 #if DEBUG
-    printf("usage: %s [delay] [timeout] [certificate] [url] [server script] [network fixer script]\n", argv[0]);
+    printf("usage: %s [delay] [timeout] [certificate] [url] [server script] [repair script]\n", argv[0]);
 #endif
     return ERROR_TOO_FEW_ARGS;
   }
